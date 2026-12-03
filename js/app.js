@@ -4,12 +4,13 @@
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const storageKey = 'aimage-photography-camera-v1';
-  let meta, flip, current = 0, single = true, pageW = 0, pageH = 0, busy = false, pendingNavigation = false, viewMode = 'auto';
+  let meta, flip, current = 0, single = true, pageW = 0, pageH = 0, busy = false, pendingNavigation = false, viewMode = 'spread';
   let loaded = new Map(), saved = 0, hasNavigated = false, backgroundStarted = false, generation = 0, layoutKey = '';
   try { saved = Math.max(0, Number(localStorage.getItem(storageKey)) || 0); } catch (_) {}
   const visible = () => single || current === 0 || current === meta.total - 1 ? [current] : [current, current + 1];
   const pad = n => String(n).padStart(2, '0');
   const announce = text => { $('announcement').textContent = text; };
+  const syncBusyUI = () => { $('zoom').disabled = busy || pendingNavigation; };
 
   function hydrate(index) {
     const src = meta.pages[index]?.src;
@@ -108,7 +109,7 @@
           maxShadowOpacity: .28, flippingTime: 780, mobileScrollSupport: false,
           swipeDistance: 28, useMouseEvents: true, showPageCorners: true, disableFlipByClick: false });
         flip.on('flip', event => { current = event.data; update(); });
-        flip.on('changeState', event => { busy = event.data !== 'read'; });
+        flip.on('changeState', event => { busy = event.data !== 'read'; syncBusyUI(); });
         flip.loadFromHTML(pages);
         single = flip.getOrientation() === 'portrait';
         current = flip.getCurrentPageIndex();
@@ -119,7 +120,7 @@
       }
     } else root.className = 'plain-book';
     if (!single && remembered !== 0 && remembered !== meta.total - 1) current = remembered % 2 ? remembered : remembered - 1;
-    busy = false; update({ persist: false });
+    busy = false; syncBusyUI(); update({ persist: false });
   }
   function showError(error) {
     $('error').hidden = false; $('error').replaceChildren(document.createTextNode(error.message));
@@ -133,7 +134,7 @@
     target = Math.max(0, Math.min(meta.total - 1, target));
     hasNavigated = true; $('error').hidden = true;
     const token = ++generation;
-    pendingNavigation = true; $('zoom').disabled = true;
+    pendingNavigation = true; syncBusyUI();
     try {
       await nearby(target);
       if (token !== generation) return;
@@ -141,7 +142,7 @@
       else current = !single && target > 0 && target < meta.total - 1 ? (target % 2 ? target : target - 1) : target;
       update();
     } catch (e) { showError(e); }
-    finally { if (token === generation) { pendingNavigation = false; $('zoom').disabled = false; } }
+    finally { if (token === generation) { pendingNavigation = false; syncBusyUI(); } }
   }
   function next() { return go(single || current === 0 ? current + 1 : current + 2, true); }
   function prev() { return go(single ? current - 1 : Math.max(0, current - 2), true); }

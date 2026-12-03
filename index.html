@@ -16,6 +16,7 @@
   <header class="masthead">
     <a class="wordmark" href="./" aria-label="AIMAGE 첫 화면">AIMAGE<span>MAGAZINE</span></a>
     <div class="edition">Photography and Camera<span>DEC. 2026 · DIGITAL EDITION</span></div>
+    <a class="social-link" href="https://www.instagram.com/aimage_magazine/" target="_blank" rel="noopener noreferrer" aria-label="AIMAGE 인스타그램 열기 (새 창)" title="AIMAGE Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.5" r="1"/></svg><span>INSTAGRAM</span></a>
     <button class="icon-button fullscreen" id="fullscreen" aria-label="전체화면 열기" title="전체화면">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
     </button>
@@ -27,13 +28,13 @@
       <div class="loading" id="loading" role="status"><span class="loading-line"></span><span>페이지를 준비하고 있어요</span></div>
       <div id="error" class="error" hidden role="alert"></div>
     </div>
-    <div class="reader-note"><span id="gesture-hint">모서리를 넘겨 읽어보세요</span><button id="view-mode" aria-label="양면 펼침 보기로 전환" aria-pressed="false">양면 보기</button><button id="resume" hidden></button></div>
+    <div class="reader-note"><span id="gesture-hint">모서리를 넘겨 읽어보세요</span><button id="view-mode" aria-label="단면 보기로 전환" aria-pressed="true">단면 보기</button><button id="resume" hidden></button></div>
   </main>
 
   <footer class="toolbar" aria-label="매거진 조작">
     <div class="progress"><label class="sr-only" for="page-range">페이지 이동</label><input id="page-range" type="range" min="1" max="40" value="1" aria-valuetext="표지"></div>
     <div class="toolbar-row">
-      <div class="toolbar-side"><button class="icon-button" id="home" aria-label="앞표지로 돌아가기" title="앞표지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 6l-7 6 7 6"/></svg></button><span class="mode" id="mode">SINGLE PAGE</span></div>
+      <div class="toolbar-side"><button class="icon-button" id="home" aria-label="앞표지로 돌아가기" title="앞표지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 6l-7 6 7 6"/></svg></button><span class="mode" id="mode">DOUBLE PAGE</span></div>
       <nav class="pagination" aria-label="페이지 탐색">
         <button class="icon-button" id="prev" aria-label="이전 페이지" title="이전 페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
         <output id="counter" aria-live="polite" aria-atomic="true">01 <span>/ 40</span></output>
