@@ -1,0 +1,145 @@
+{
+  "browser": {
+    "engine": "155.0.8059.39",
+    "viewports": [
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "single",
+        "allPages": 40,
+        "consoleErrors": 0,
+        "httpErrors": 0,
+        "geometry": {
+          "scroll": 390,
+          "viewport": 390,
+          "book": {
+            "x": 24.5,
+            "y": 156.5,
+            "w": 341,
+            "h": 483
+          },
+          "stage": {
+            "x": 0,
+            "y": 80,
+            "w": 390,
+            "h": 646
+          }
+        }
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "mode": "double",
+        "allPages": 40,
+        "consoleErrors": 0,
+        "httpErrors": 0,
+        "geometry": {
+          "scroll": 844,
+          "viewport": 844,
+          "book": {
+            "x": 178.61581420898438,
+            "y": 64,
+            "w": 328,
+            "h": 233
+          },
+          "stage": {
+            "x": 0,
+            "y": 54,
+            "w": 844,
+            "h": 259
+          }
+        }
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "mode": "double",
+        "allPages": 40,
+        "consoleErrors": 0,
+        "httpErrors": 0,
+        "geometry": {
+          "scroll": 768,
+          "viewport": 768,
+          "book": {
+            "x": -129.4509735107422,
+            "y": 252,
+            "w": 694,
+            "h": 492
+          },
+          "stage": {
+            "x": 0,
+            "y": 100,
+            "w": 768,
+            "h": 802
+          }
+        }
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "mode": "double",
+        "allPages": 40,
+        "consoleErrors": 0,
+        "httpErrors": 0,
+        "geometry": {
+          "scroll": 1024,
+          "viewport": 1024,
+          "book": {
+            "x": -7.4174957275390625,
+            "y": 122,
+            "w": 700,
+            "h": 496
+          },
+          "stage": {
+            "x": 0,
+            "y": 100,
+            "w": 1024,
+            "h": 546
+          }
+        }
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "mode": "double",
+        "allPages": 40,
+        "consoleErrors": 0,
+        "httpErrors": 0,
+        "geometry": {
+          "scroll": 1440,
+          "viewport": 1440,
+          "book": {
+            "x": 57.02923583984375,
+            "y": 122,
+            "w": 888,
+            "h": 628
+          },
+          "stage": {
+            "x": 0,
+            "y": 100,
+            "w": 1440,
+            "h": 678
+          }
+        }
+      }
+    ],
+    "checks": [
+      "CDP touch swipe",
+      "CDP pinch zoom",
+      "orientation change preserves spread",
+      "reduced image fallback",
+      "library-blocked image fallback"
+    ],
+    "errors": []
+  },
+  "additional": {
+    "checks": [
+      "mouse corner drag",
+      "mouse drag persists reading position",
+      "closed back cover centered",
+      "fullscreen enter/exit",
+      "metadata load error and retry"
+    ],
+    "errors": []
+  }
+}

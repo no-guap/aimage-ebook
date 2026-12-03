@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EDEAE2">
+  <meta name="description" content="AIMAGE — 사진과 카메라. 한 장의 사진이 만들어지는 과정을 살피는 디지털 매거진.">
+  <title>AIMAGE — Photography and Camera</title>
+  <link rel="icon" type="image/svg+xml" href="assets/branding/aimage-logo-ink.svg">
+  <link rel="preload" as="image" href="assets/pages/001.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/page-flip.browser.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="AIMAGE 첫 화면">AIMAGE<span>MAGAZINE</span></a>
+    <div class="edition">Photography and Camera<span>DEC. 2026 · DIGITAL EDITION</span></div>
+    <button class="icon-button fullscreen" id="fullscreen" aria-label="전체화면 열기" title="전체화면">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
+    </button>
+  </header>
+
+  <main class="reader" id="reader" aria-label="AIMAGE 매거진">
+    <div class="stage" id="stage">
+      <div class="book-object" id="book-object"><div class="paper-stack left-stack"></div><div class="paper-stack right-stack"></div><div id="book-mount"></div></div>
+      <div class="loading" id="loading" role="status"><span class="loading-line"></span><span>페이지를 준비하고 있어요</span></div>
+      <div id="error" class="error" hidden role="alert"></div>
+    </div>
+    <div class="reader-note"><span id="gesture-hint">모서리를 넘겨 읽어보세요</span><button id="view-mode" aria-label="양면 펼침 보기로 전환" aria-pressed="false">양면 보기</button><button id="resume" hidden></button></div>
+  </main>
+
+  <footer class="toolbar" aria-label="매거진 조작">
+    <div class="progress"><label class="sr-only" for="page-range">페이지 이동</label><input id="page-range" type="range" min="1" max="40" value="1" aria-valuetext="표지"></div>
+    <div class="toolbar-row">
+      <div class="toolbar-side"><button class="icon-button" id="home" aria-label="앞표지로 돌아가기" title="앞표지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M18 6l-7 6 7 6"/></svg></button><span class="mode" id="mode">SINGLE PAGE</span></div>
+      <nav class="pagination" aria-label="페이지 탐색">
+        <button class="icon-button" id="prev" aria-label="이전 페이지" title="이전 페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <output id="counter" aria-live="polite" aria-atomic="true">01 <span>/ 40</span></output>
+        <button class="icon-button" id="next" aria-label="다음 페이지" title="다음 페이지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </nav>
+      <div class="toolbar-side toolbar-end"><span class="zoom-label">DETAIL VIEW</span><button class="icon-button" id="zoom" aria-label="현재 페이지 확대" title="확대해서 읽기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></svg></button></div>
+    </div>
+  </footer>
+
+  <dialog id="zoom-dialog" aria-label="페이지 확대 보기">
+    <div class="zoom-toolbar"><span>DETAIL VIEW <small id="zoom-pages"></small></span><div><button class="text-button" id="zoom-out" aria-label="축소">−</button><output id="zoom-value">180%</output><button class="text-button" id="zoom-in" aria-label="확대">+</button><button class="icon-button" id="zoom-close" aria-label="확대 보기 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>
+    <div id="zoom-viewport" class="zoom-viewport"><div id="zoom-content" class="zoom-content"></div><span id="hd-loading" class="hd-loading" role="status">고해상도 불러오는 중</span></div>
+    <p class="zoom-hint">드래그로 이동 · 두 손가락으로 확대 · 두 번 탭해 배율 변경</p>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status"></div>
+  <noscript><p class="noscript">JavaScript를 켜면 매거진을 넘겨볼 수 있습니다. <a href="assets/pages/001.webp">표지 이미지 보기</a></p></noscript>
+</body>
+</html>
