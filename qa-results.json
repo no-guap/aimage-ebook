@@ -5,7 +5,7 @@
       {
         "width": 390,
         "height": 844,
-        "mode": "single",
+        "mode": "double",
         "allPages": 40,
         "consoleErrors": 0,
         "httpErrors": 0,
@@ -13,10 +13,10 @@
           "scroll": 390,
           "viewport": 390,
           "book": {
-            "x": 24.5,
-            "y": 156.5,
-            "w": 341,
-            "h": 483
+            "x": -58.420867919921875,
+            "y": 277.5,
+            "w": 340,
+            "h": 241
           },
           "stage": {
             "x": 0,
@@ -37,16 +37,16 @@
           "scroll": 844,
           "viewport": 844,
           "book": {
-            "x": 178.61581420898438,
-            "y": 64,
-            "w": 328,
-            "h": 233
+            "x": 184.97906494140625,
+            "y": 72,
+            "w": 318,
+            "h": 225
           },
           "stage": {
             "x": 0,
-            "y": 54,
+            "y": 62,
             "w": 844,
-            "h": 259
+            "h": 251
           }
         }
       },
@@ -61,7 +61,7 @@
           "scroll": 768,
           "viewport": 768,
           "book": {
-            "x": -129.4509735107422,
+            "x": -130.96450805664062,
             "y": 252,
             "w": 694,
             "h": 492
@@ -85,7 +85,7 @@
           "scroll": 1024,
           "viewport": 1024,
           "book": {
-            "x": -7.4174957275390625,
+            "x": -9.750167846679688,
             "y": 122,
             "w": 700,
             "h": 496
@@ -109,7 +109,7 @@
           "scroll": 1440,
           "viewport": 1440,
           "book": {
-            "x": 57.02923583984375,
+            "x": 61.07862854003906,
             "y": 122,
             "w": 888,
             "h": 628
@@ -141,5 +141,32 @@
       "metadata load error and retry"
     ],
     "errors": []
+  },
+  "public": [
+    {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "pages": 40,
+      "errors": [],
+      "failed": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "pages": 40,
+      "errors": [],
+      "failed": []
+    }
+  ],
+  "deployment": {
+    "url": "https://no-guap.github.io/aimage-ebook/",
+    "repository": "https://github.com/no-guap/aimage-ebook",
+    "commit": "717e1a60a08c0847740b506364d24d16c7c9aa56",
+    "runId": 47043430687,
+    "conclusion": "success",
+    "qr": "AIMAGE-QR.png",
+    "qrDecodedUrl": "https://no-guap.github.io/aimage-ebook/"
   }
 }

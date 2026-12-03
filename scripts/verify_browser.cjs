@@ -16,8 +16,10 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
   page.on('request', r => requests.push(r.url()));
   await page.goto(url); await page.locator('#loading').waitFor({state:'hidden'}); await delay(350);
   assert.match(await page.locator('#counter').innerText(), /^01\s/);
-  const wantSingle = width<600;
+  const wantSingle = false;
   assert.equal(await page.locator('#mode').innerText(), wantSingle ? 'SINGLE PAGE' : 'DOUBLE PAGE');
+  assert.equal(await page.locator('.social-link').getAttribute('href'),'https://www.instagram.com/aimage_magazine/');
+  const social=await page.locator('.social-link').boundingBox();assert(social.x>=0 && social.x+social.width<=width);
   assert.equal(requests.some(x=>x.includes('pages-hd')),false,'HD must not load before zoom');
   const geometry = await page.evaluate(() => {
     const r=document.querySelector('#book-object').getBoundingClientRect();
@@ -74,14 +76,14 @@ const delay = ms => new Promise(r => setTimeout(r, ms));
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width*.88,y}]});
  for(let i=1;i<=12;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:b.x+b.width*(.88-.75*i/12),y}]});await delay(15);}
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(1100);
- assert.match(await page.locator('#counter').innerText(),/^02/);results.checks.push('CDP touch swipe');
+ assert.match(await page.locator('#counter').innerText(),/^02–03/);results.checks.push('CDP touch swipe');
  await page.locator('#zoom').click();await page.locator('#hd-loading').waitFor({state:'hidden'});
  const v=await page.locator('#zoom-viewport').boundingBox(), cx=v.x+v.width/2, cy=v.y+v.height/2;
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx-30,y:cy,id:1},{x:cx+30,y:cy,id:2}]});
  await delay(60); for(let i=1;i<=5;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:cx-30-i*6,y:cy,id:1},{x:cx+30+i*6,y:cy,id:2}]});await delay(20);}
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(100);
  assert(parseInt(await page.locator('#zoom-value').innerText())>180);results.checks.push('CDP pinch zoom');
- await page.locator('#zoom-close').click();assert.match(await page.locator('#counter').innerText(),/^02/);
+ await page.locator('#zoom-close').click();assert.match(await page.locator('#counter').innerText(),/^02–03/);
  await page.setViewportSize({width:844,height:390});await delay(500);assert.equal(await page.locator('#mode').innerText(),'DOUBLE PAGE');results.checks.push('orientation change preserves spread');
  await ctx.close();
  for(const mode of ['reduced','library-blocked']){
